@@ -20,8 +20,8 @@ COPY --from=build --chown=app /app/.next/standalone ./
 COPY --from=build --chown=app /app/.next/static ./.next/static
 COPY --from=build --chown=app /app/public ./public
 # SQL migrations; applied automatically on first database access.
+# Mount persistent storage at /app/data (docker run -v ... or a Railway volume).
 COPY --from=build --chown=app /app/drizzle ./drizzle
 USER app
-VOLUME ["/app/data"]
 EXPOSE 3000
 CMD ["node", "server.js"]
